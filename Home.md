@@ -15,4 +15,4 @@ Most of the blocks have a mechanical effect.
 * Silver 'Phaser' blocks teleport the character from the initial block to a second phaser, which must be manually paired in level creation
 * Red 'Damager' blocks kill the character on touch
 
-Some of these blocks were easier to implement than others, but the basics are that when the player is on solid ground (determined by a call to Unity's built in Physics.OverlapCircle() method), a ray is cast downwards to determine the blockType of the ground. This block
+Some of these blocks were easier to implement than others, but the basics are that when the player is on solid ground (determined by a call to Unity's built in Physics.OverlapCircle() method), a ray is cast downwards to determine the blockType of the ground. This blockType is passed back to the PlayerController class, and then used as the argument of an event.
