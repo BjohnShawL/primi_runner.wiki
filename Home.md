@@ -15,4 +15,14 @@ Most of the blocks have a mechanical effect.
 * Silver 'Phaser' blocks teleport the character from the initial block to a second phaser, which must be manually paired in level creation
 * Red 'Damager' blocks kill the character on touch
 
-Some of these blocks were easier to implement than others, but the basics are that when the player is on solid ground (determined by a call to Unity's built in Physics.OverlapCircle() method), a ray is cast downwards to determine the blockType of the ground. This blockType is passed back to the PlayerController class, and then used as the argument of an event.
+Some of these blocks were easier to implement than others, but the basics are that when the player is on solid ground (determined by a call to Unity's built in Physics.OverlapCircle() method), a ray is cast downwards to determine the blockType of the ground. This blockType is passed back to the blockInteraction class, and used as the argument of an event called BlockAction. BlockAction is subscribed to by multiple methods in PlayerController, which allows the block functions to work. Each method checks if the argument is of the correct type, and yields if not.
+
+**Menus and Loading**
+
+This event driven pattern is followed by the various menus in game, with scene loading and quiting being handled as events. This caused a small problem with the fact that the event Action exists within the MainMenu class, an instance of which exists on each scene. The metaManagement class (a do not destroy on load class, called in the loader scene and retained throughout the lifetime of the game instance) performs scene management functions after subscribing to actions defined in MainMenu. However, as the MainMenu objects are not necessarily active in the hierarchy at the point of loading the level, this can cause null reference exceptions. To work around this I have had to tightly couple the MainMenu and metaManagement classes - the main menu calls a public function in metaManagement that then sets up the event subscriptions. I'll need to learn more about the loading process in Unity to resolve this technical debt.
+
+**Art and Lighting**
+Currently placeholder - to be updated
+
+**Audio**
+No audio at the moment
